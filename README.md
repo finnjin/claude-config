@@ -51,5 +51,7 @@ way round, so its hooks keep running locally but never reach git.
 `settings-filter.sh` is a git filter that drops those keys, plus `model`, from
 every commit and diff of `settings.json`, and puts them back on checkout or pull
 (from `settings.live.json`, an untracked copy it maintains).
+After editing `settings.private.json` or the filter, run
+`git add --renormalize settings.json`; a plain `git add` skips the unchanged file.
 After a `/model` switch `git status` may still list `settings.json` while
 `git diff` is empty; a SessionStart hook clears that.
