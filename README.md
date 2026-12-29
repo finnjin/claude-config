@@ -23,7 +23,7 @@ and generate `~/.codex/agents/*.toml` adapters for any local agent definitions.
   separately (team registry / local only). `bootstrap.sh` creates an empty
   `skills/` so the Codex link never dangles; the bridge picks contents up as
   they appear.
-- Employer-specific settings: `settings.private.json`, see below.
+- Employer-specific settings and `settings-local-only.regex`, see below.
 - Machine and account state: `settings.local.json`, `memory/`, `projects/`,
   `~/.codex/auth.json`, and the bridge's `state.json` / `backups/` / `logs/`
   (those stay in `~/.codex/harness-sync/`).
@@ -31,29 +31,20 @@ and generate `~/.codex/agents/*.toml` adapters for any local agent definitions.
 `.gitignore` is a whitelist: everything is ignored, tracked paths are opted in
 one by one. Add a `!path` rule when you want something version-controlled.
 
-## Private settings
+## What stays local in settings.json
 
 This repo is public and only holds what is useful outside any one employer.
-Internal URLs, company plugins and local paths stay in `settings.json`, where
-Claude Code reads them, and are listed again in `settings.private.json`
-(untracked, same shape). Claude Code does not read that file; it only tells the
-git filter what to drop:
+Every setting lives in `settings.json`. A one-line regex in
+`settings-local-only.regex` (untracked) says which items never reach git, such
+as internal URLs, local paths, and hooks an IDE installs by itself:
 
-```json
-{
-  "permissions": { "additionalDirectories": ["/Users/me/work"] },
-  "localHooks": "/\\.some-ide/"
-}
+```
+corp\.example|/Users/|/\.some-ide/
 ```
 
-`localHooks` is the one extra key: a regex for hook commands that an IDE or
-other tool installs by itself. That tool depends on this config, not the other
-way round, so its hooks keep running locally but never reach git.
-
-`settings-filter.sh` is a git filter that drops those keys, plus `model`, from
-every commit and diff of `settings.json`, and puts them back on checkout or pull
-(from `settings.live.json`, an untracked copy it maintains).
-After editing `settings.private.json` or the filter, run
+`settings-filter.sh` is a git filter that hides each matching hook, list item,
+plugin or env var, plus `model`, from commits and diffs, and puts them back on
+checkout or pull. After editing the regex or the filter, run
 `git add --renormalize settings.json`; a plain `git add` skips the unchanged file.
 After a `/model` switch `git status` may still list `settings.json` while
 `git diff` is empty; a SessionStart hook clears that.
