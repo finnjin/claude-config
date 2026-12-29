@@ -9,6 +9,15 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 
 mkdir -p "$CODEX" "$HOME/.agents"
 
+for tool in jq rtk codegraph; do
+  command -v "$tool" >/dev/null || echo "missing $tool (used by settings.json hooks or the git filter)"
+done
+
+# --- git filter that keeps private and per-session keys out of settings.json commits ---
+git -C "$REPO" config filter.claude-settings.clean './settings-filter.sh clean'
+git -C "$REPO" config filter.claude-settings.smudge './settings-filter.sh smudge'
+git -C "$REPO" config filter.claude-settings.required true
+
 # --- Codex SessionStart hook (absolute paths, so it is generated per machine) ---
 HOOKS="$CODEX/hooks.json"
 RENDERED="$(sed "s|__HOME__|$HOME|g" "$REPO/codex/hooks.json.tmpl")"

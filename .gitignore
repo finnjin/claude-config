@@ -8,6 +8,9 @@
 !README.md
 !bootstrap.sh
 !settings.json
+!settings-filter.sh
+!.gitattributes
+!RTK.md
 
 !doctrine/
 !doctrine/**
@@ -16,6 +19,9 @@ doctrine/*.bak-*
 # Codex 橋接：只收程式碼與樣板，state.json/backups/logs 留在 ~/.codex。
 !codex/
 !codex/**
+
+!hooks/
+!hooks/**
 
 !statusline.sh
 !subagent-statusline.sh

@@ -23,6 +23,7 @@ and generate `~/.codex/agents/*.toml` adapters for any local agent definitions.
   separately (team registry / local only). `bootstrap.sh` creates an empty
   `skills/` so the Codex link never dangles; the bridge picks contents up as
   they appear.
+- Employer-specific settings: `settings.private.json`, see below.
 - Machine and account state: `settings.local.json`, `memory/`, `projects/`,
   `~/.codex/auth.json`, and the bridge's `state.json` / `backups/` / `logs/`
   (those stay in `~/.codex/harness-sync/`).
@@ -30,9 +31,17 @@ and generate `~/.codex/agents/*.toml` adapters for any local agent definitions.
 `.gitignore` is a whitelist: everything is ignored, tracked paths are opted in
 one by one. Add a `!path` rule when you want something version-controlled.
 
-## Known limitation
+## Private settings
 
-`settings.json` hardcodes `/Users/finnjin` in `permissions.additionalDirectories`
-and needs a manual edit on a machine with a different username. `bootstrap.sh`
-deliberately does not rewrite it, because patching a tracked file would leave
-the clone permanently dirty.
+This repo is public and only holds what is useful outside any one employer.
+Internal URLs, company plugins and local paths go into `settings.private.json`
+(untracked), using the same shape as `settings.json`:
+
+```json
+{ "permissions": { "additionalDirectories": ["/Users/me/work"] } }
+```
+
+`settings-filter.sh` is a git filter that drops those keys, plus `model`, from
+every commit and diff of `settings.json`, and merges them back on checkout.
+After a `/model` switch `git status` may still list `settings.json` while
+`git diff` is empty; a SessionStart hook clears that.
