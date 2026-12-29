@@ -22,6 +22,8 @@ doctrine/*.bak-*
 
 !hooks/
 !hooks/**
+!git-hooks/
+!git-hooks/**
 
 !statusline.sh
 !subagent-statusline.sh

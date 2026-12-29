@@ -17,6 +17,7 @@ done
 git -C "$REPO" config filter.claude-settings.clean './settings-filter.sh clean'
 git -C "$REPO" config filter.claude-settings.smudge './settings-filter.sh smudge'
 git -C "$REPO" config filter.claude-settings.required true
+git -C "$REPO" config core.hooksPath git-hooks
 
 # --- Codex SessionStart hook (absolute paths, so it is generated per machine) ---
 HOOKS="$CODEX/hooks.json"
