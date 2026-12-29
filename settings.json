@@ -144,6 +144,11 @@
             "type": "command",
             "command": "$HOME/.claude/hooks/sync-main-worktree.sh",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "git -C ~/.claude diff --quiet && git -C ~/.claude add -u; exit 0",
+            "timeout": 10
           }
         ]
       },
