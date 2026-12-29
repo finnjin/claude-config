@@ -46,7 +46,7 @@ corp\.example|/Users/|/\.some-ide/
 plugin or env var, plus `model`, from commits and diffs, and puts them back on
 checkout or pull. After editing the regex or the filter, run
 `git add --renormalize settings.json`; a plain `git add` skips the unchanged file.
-A pre-commit hook stops when `settings.json` gains items that would become
-public, lists them, and says how to continue.
+A pre-commit hook stops when a commit adds a file, a `settings.json` item or a
+line matching the regex, lists them, and says how to continue.
 After a `/model` switch `git status` may still list `settings.json` while
 `git diff` is empty; a SessionStart hook clears that.
