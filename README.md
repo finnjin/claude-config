@@ -34,8 +34,10 @@ one by one. Add a `!path` rule when you want something version-controlled.
 ## Private settings
 
 This repo is public and only holds what is useful outside any one employer.
-Internal URLs, company plugins and local paths go into `settings.private.json`
-(untracked), using the same shape as `settings.json`:
+Internal URLs, company plugins and local paths stay in `settings.json`, where
+Claude Code reads them, and are listed again in `settings.private.json`
+(untracked, same shape). Claude Code does not read that file; it only tells the
+git filter what to drop:
 
 ```json
 {

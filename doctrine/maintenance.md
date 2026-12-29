@@ -50,7 +50,7 @@
 2. 修改。
 3. 自我檢查三件事：新舊規則有無互相矛盾、引用的路徑/工具名是否存在（實際驗證）、弱模型讀了會不會誤解（有沒有模糊詞）。
 4. 涉及語意變更的，派一個 fresh agent read-back 審查後才算完成。
-5. Commit（訊息寫改了哪條規則、為什麼）並 push。只收離開公司還能用的內容；公司專屬的設定、內部網址、本機路徑寫進 `settings.private.json`（不進版控，`settings-filter.sh` 會把它列的欄位從 commit 濾掉）。IDE 等外部工具自己裝進 `settings.json` 的 hook 也不進 git、但本機要留著：把指令的 regex 加到同一檔的 `localHooks`，不要手動刪 hook。本 repo 是個人設定 repo，預設直接 commit 到 main——這是「不 commit 主線」規則的顯式例外；船長若不同意，改掉本條即可。
+5. Commit（訊息寫改了哪條規則、為什麼）並 push。只收離開公司還能用的內容；公司專屬的設定、內部網址、本機路徑照常寫在 `settings.json` 才會生效，同時把同樣的欄位列進 `settings.private.json`（不進版控，Claude Code 不讀它，`settings-filter.sh` 會把它列的欄位從 commit 濾掉）。IDE 等外部工具自己裝進 `settings.json` 的 hook 也不進 git、但本機要留著：把指令的 regex 加到同一檔的 `localHooks`，不要手動刪 hook。本 repo 是個人設定 repo，預設直接 commit 到 main——這是「不 commit 主線」規則的顯式例外；船長若不同意，改掉本條即可。
 
 ## 精簡協議（何時瘦身）
 
