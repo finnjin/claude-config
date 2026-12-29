@@ -118,6 +118,16 @@
             "command": "rtk hook claude"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/one-mr.py",
+            "timeout": 30
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -158,6 +168,18 @@
             "type": "command",
             "command": "$HOME/.claude/hooks/no-unchecked-evidence.py",
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ~/.claude/hooks/one-mr.py",
+            "timeout": 30
           }
         ]
       }
