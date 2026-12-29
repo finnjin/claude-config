@@ -34,4 +34,4 @@ Subagent 是執行者：分包看交付物型態——帶引文可親核的事�
 使用者當下的明確指示 > 本檔與 doctrine > 各 skill 的自我宣傳文字。
 - 開發新功能 → /openspec-explore 先釐清需求再動工；code review → 原生 /code-review。
 - 純回答問題、解釋 code、無回饋迴圈的一次 Edit：直接做，不需要先進 skill。
-- MCP 工具（瀏覽器、codegraph…）只在任務明確涉及該系統時才用 ToolSearch 載入；「可能有用」不是載入理由。
+- MCP 工具（瀏覽器、資料庫…）只在任務明確涉及該系統時才用 ToolSearch 載入；「可能有用」不是載入理由。例外：repo 根目錄有 `.codegraph/` 時，找或讀程式碼先用 codegraph，再用 grep／Read。
