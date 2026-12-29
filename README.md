@@ -38,10 +38,18 @@ Internal URLs, company plugins and local paths go into `settings.private.json`
 (untracked), using the same shape as `settings.json`:
 
 ```json
-{ "permissions": { "additionalDirectories": ["/Users/me/work"] } }
+{
+  "permissions": { "additionalDirectories": ["/Users/me/work"] },
+  "localHooks": "/\\.some-ide/"
+}
 ```
 
+`localHooks` is the one extra key: a regex for hook commands that an IDE or
+other tool installs by itself. That tool depends on this config, not the other
+way round, so its hooks keep running locally but never reach git.
+
 `settings-filter.sh` is a git filter that drops those keys, plus `model`, from
-every commit and diff of `settings.json`, and merges them back on checkout.
+every commit and diff of `settings.json`, and puts them back on checkout or pull
+(from `settings.live.json`, an untracked copy it maintains).
 After a `/model` switch `git status` may still list `settings.json` while
 `git diff` is empty; a SessionStart hook clears that.
