@@ -22,6 +22,9 @@ doctrine/*.bak-*
 
 !hooks/
 !hooks/**
+# Only useful at work, so they stay on that machine.
+hooks/one-mr.py
+hooks/test_one_mr.py
 !git-hooks/
 !git-hooks/**
 

@@ -32,15 +32,6 @@
       "Bash(git rebase:*)",
       "Bash(git push --force-with-lease:*)",
       "Bash(git -C:*)",
-      "Bash(glab mr view:*)",
-      "Bash(glab mr list:*)",
-      "Bash(glab mr diff:*)",
-      "Bash(glab auth status:*)",
-      "Bash(glab ci status:*)",
-      "Bash(glab ci trace:*)",
-      "Bash(dotnet build:*)",
-      "Bash(dotnet test:*)",
-      "Bash(msbuild:*)",
       "Bash(openspec --help)",
       "Bash(openspec list:*)",
       "Bash(openspec show:*)",
@@ -53,9 +44,6 @@
       "Bash(openspec spec:*)",
       "Bash(openspec change:*)",
       "Bash(openspec archive:*)",
-      "Bash(glab --version)",
-      "Bash(glab auth:*)",
-      "Bash(glab api:*)",
       "Skill(update-config)",
       "Read",
       "WebFetch",
@@ -76,17 +64,6 @@
   "disableClaudeAiConnectors": false,
   "hooks": {
     "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "jq -c 'if (.tool_input.command | test(\"^\\\\s*msbuild\\\\b\")) then {hookSpecificOutput: {hookEventName: \"PreToolUse\", updatedInput: (.tool_input | .command = \"ulimit -n 256 && \" + .command)}} else {} end'",
-            "if": "Bash(msbuild *)",
-            "statusMessage": "Mono msbuild hangs without ulimit -n 256 (Claude Code sets RLIMIT_NOFILE to LLONG_MAX)"
-          }
-        ]
-      },
       {
         "matcher": "Bash",
         "hooks": [
@@ -116,16 +93,6 @@
           {
             "type": "command",
             "command": "rtk hook claude"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -I ~/.claude/hooks/one-mr.py",
-            "timeout": 30
           }
         ]
       }
@@ -171,18 +138,6 @@
           }
         ]
       }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -I ~/.claude/hooks/one-mr.py",
-            "timeout": 30
-          }
-        ]
-      }
     ]
   },
   "statusLine": {
@@ -194,7 +149,6 @@
     "command": "~/.claude/subagent-statusline.sh"
   },
   "enabledPlugins": {
-    "atlassian@claude-plugins-official": true,
     "superpowers@claude-plugins-official": false,
     "codex@openai-codex": true,
     "playwright@claude-plugins-official": false,

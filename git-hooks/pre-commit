@@ -15,7 +15,7 @@ settings.json 有新項目，commit 後會公開在 GitHub：
 $(sed 's/^/  /' <<<"$new")
 
 逐項判斷後繼續，不要因此跳過 commit：
-- 有公司專屬、內部網址或本機路徑：把它的關鍵字加進 settings-local-only.regex 那一行（用 | 分隔），
+- 公司專屬（含只服務 GitLab／MR／Jira／NuGet／.NET 的）、內部網址或本機路徑：把它的關鍵字加進 settings-local-only.regex 那一行（用 | 分隔），
   跑 git add --renormalize settings.json，再 commit 一次。
 - 剩下的都可以公開：SETTINGS_PUBLIC_OK=1 git commit ...
 MSG

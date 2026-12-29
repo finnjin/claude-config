@@ -50,7 +50,7 @@
 2. 修改。
 3. 自我檢查三件事：新舊規則有無互相矛盾、引用的路徑/工具名是否存在（實際驗證）、弱模型讀了會不會誤解（有沒有模糊詞）。
 4. 涉及語意變更的，派一個 fresh agent read-back 審查後才算完成。
-5. Commit（訊息寫改了哪條規則、為什麼）並 push。只收離開公司還能用的內容；設定一律只寫在 `settings.json`；公司專屬、內部網址、本機路徑、IDE 自己裝的 hook 由 `settings-local-only.regex`（不進版控）的規則擋在 git 外，現有規則沒擋到時在那一行加關鍵字，再跑 `git add --renormalize settings.json`。本 repo 是個人設定 repo，預設直接 commit 到 main——這是「不 commit 主線」規則的顯式例外；船長若不同意，改掉本條即可。
+5. Commit（訊息寫改了哪條規則、為什麼）並 push。只收公司外用得到的內容：船長在公司外不用 GitLab、MR、Jira、NuGet、.NET，只服務這些的設定、hook 和它的測試都算公司專屬，「在外面不會壞」不算用得到。公司專屬的 hook 檔列進 `.gitignore`；設定一律只寫在 `settings.json`；公司專屬、內部網址、本機路徑、IDE 自己裝的 hook 由 `settings-local-only.regex`（不進版控）的規則擋在 git 外，現有規則沒擋到時在那一行加關鍵字，再跑 `git add --renormalize settings.json`。本 repo 是個人設定 repo，預設直接 commit 到 main——這是「不 commit 主線」規則的顯式例外；船長若不同意，改掉本條即可。
 
 ## 精簡協議（何時瘦身）
 
