@@ -44,13 +44,13 @@
 
 ## 修改的標準流程
 
-`~/.claude` 已是 git repo（2026-07-13 起，origin: github.com/finnjin/claude-config，private）。git 取代舊的 `.bak` 備份機制。
+`~/.claude` 已是 git repo（2026-07-13 起，origin: github.com/finnjin/claude-config，**公開**，2026-12-29 實測）。git 取代舊的 `.bak` 備份機制。
 
-1. 確認 working tree 乾淨（`git -C ~/.claude status`），不乾淨先弄清楚為什麼。
+1. 看 `git -C ~/.claude diff` 有哪些既有異動（不看 `status`：切換 model 後 `settings.json` 會顯示 `M`，但 diff 是空的）。有不是自己改的異動也照樣往下做，commit 時只加自己改的部分，不要因此停下或跳過 commit。
 2. 修改。
 3. 自我檢查三件事：新舊規則有無互相矛盾、引用的路徑/工具名是否存在（實際驗證）、弱模型讀了會不會誤解（有沒有模糊詞）。
 4. 涉及語意變更的，派一個 fresh agent read-back 審查後才算完成。
-5. Commit（訊息寫改了哪條規則、為什麼）並 push。本 repo 是個人設定 repo，預設直接 commit 到 main——這是「不 commit 主線」規則的顯式例外；船長若不同意，改掉本條即可。
+5. Commit（訊息寫改了哪條規則、為什麼）並 push。只收離開公司還能用的內容；公司專屬的設定、內部網址、本機路徑寫進 `settings.private.json`（不進版控，`settings-filter.sh` 會把它列的欄位從 commit 濾掉）。本 repo 是個人設定 repo，預設直接 commit 到 main——這是「不 commit 主線」規則的顯式例外；船長若不同意，改掉本條即可。
 
 ## 精簡協議（何時瘦身）
 
